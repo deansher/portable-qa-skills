@@ -31,6 +31,29 @@ of the path.)
 Or copy any `skills/<name>/` directory into a project's `.claude/skills/` (shared with the
 team via the repo) or your `~/.claude/skills/` (personal, all projects).
 
+## Recommended companions: Anthropic's review plugins
+
+The skills work standalone, but **pr-qa** composes with automated review tooling as its
+cheap first sweep and complements ("Composing with automated review tooling"). The tools
+it was written alongside are in Anthropic's official plugin marketplace
+(`claude-plugins-official`, pre-configured in recent Claude Code versions; add manually
+with `/plugin marketplace add anthropics/claude-plugins-official` if missing):
+
+```text
+/plugin install pr-review-toolkit@claude-plugins-official
+/plugin install claude-security@claude-plugins-official
+```
+
+- **pr-review-toolkit** — the specialized review agents pr-qa leans on most:
+  `silent-failure-hunter` (the swallowed-error flaw class that dominates pr-qa's
+  failure-mode checklist) and `pr-test-analyzer` (helps the Step 1 CI-gate audit), plus
+  `code-reviewer`, `comment-analyzer`, and `type-design-analyzer`.
+- **claude-security** — adversarially-verified security scanning, for when the point of
+  attack is security-shaped.
+- **/code-review** — built into Claude Code (no install needed); a high-precision
+  multi-agent bug pass that makes a good first sweep before choosing your attack. (An
+  optional `code-review@claude-plugins-official` plugin also exists.)
+
 ## Shared assumptions
 
 The skills assume a fairly standard setup — GitHub-style PRs and CI, an issue tracker, git
