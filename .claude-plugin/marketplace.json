@@ -1,0 +1,13 @@
+{
+  "name": "portable-qa-skills",
+  "owner": {
+    "name": "Dean Thompson"
+  },
+  "plugins": [
+    {
+      "name": "qa-skills",
+      "source": "./",
+      "description": "Portable QA methodology skills: desk-check, pr-qa, pr-walkthrough."
+    }
+  ]
+}

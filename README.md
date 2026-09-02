@@ -1,0 +1,39 @@
+# Portable QA Skills
+
+Three project- and organization-agnostic QA methodology skills for Claude Code, distilled
+from an engineering team's working practice. Every incident and example referenced in the
+skills is real; identifying details have been removed, the lessons kept.
+
+## The skills
+
+| Skill | What it does | When |
+| --- | --- | --- |
+| **desk-check** | Walk a plan/runbook step by step and *prove* each step will work, gathering live facts first. If you can't prove a step, that's a finding. | Before executing any multi-step technical procedure: release plans, migrations, runbooks. |
+| **pr-qa** | Adversarial PR quality review: assume a serious flaw exists, audit the QA record as hard as the code, choose a point of attack, and prove or refute it (falsifiable tests, then a live probe when stakes warrant). | Merge-gating re-reviews of critical-path PRs, especially agent-authored ones; paired/stacked PRs reviewed as a set. |
+| **pr-walkthrough** | Produce a reviewer-facing "quasi-proof" of a PR, iterated desk-check → fix → regenerate to a fixed point, with every claim one click to falsify. | Large or agent-authored merge-gating PRs whose reviewers shouldn't have to read every line. |
+
+They compose: **pr-walkthrough** runs **desk-check** as its inner loop; **pr-qa** names
+desk-check as the right tool for plan documents and pairs naturally with browser QA and
+automated review tooling as its "Strike 2" and first-sweep complements.
+
+## Install
+
+As a plugin (recommended):
+
+```text
+/plugin marketplace add /path/to/portable-qa-skills
+/plugin install qa-skills@portable-qa-skills
+```
+
+(For a marketplace added from a git URL, the same two commands work with the URL in place
+of the path.)
+
+Or copy any `skills/<name>/` directory into a project's `.claude/skills/` (shared with the
+team via the repo) or your `~/.claude/skills/` (personal, all projects).
+
+## Shared assumptions
+
+The skills assume a fairly standard setup — GitHub-style PRs and CI, an issue tracker, git
+worktrees available — and a team norm that **agents review and gather evidence but humans
+make the declarations** (ready-for-review, approval, merge). Where your team's written
+process differs, it wins.

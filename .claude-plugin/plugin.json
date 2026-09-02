@@ -1,0 +1,8 @@
+{
+  "name": "qa-skills",
+  "description": "Portable QA methodology skills: desk-check (prove a plan step by step), pr-qa (adversarial PR quality review), and pr-walkthrough (fixed-point reviewer walk-throughs). Project- and organization-agnostic.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dean Thompson"
+  }
+}
