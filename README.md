@@ -18,7 +18,25 @@ automated review tooling as its "Strike 2" and first-sweep complements.
 
 ## Install
 
-As a plugin (recommended):
+**As personal skills, shared by Claude Code and Codex (recommended):** the skills use
+only Agent Skills spec frontmatter and no host-specific constructs, so one checkout can
+serve both hosts through per-skill symlinks. Codex reads `~/.agents/skills/`; Claude Code
+reads `~/.claude/skills/`.
+
+```bash
+mkdir -p ~/.agents/skills ~/.claude/skills
+for s in desk-check pr-qa pr-walkthrough; do
+  ln -sfn "$PWD/skills/$s" ~/.agents/skills/$s
+  ln -sfn ../../.agents/skills/$s ~/.claude/skills/$s
+done
+```
+
+Edits to the checkout take effect live in both hosts. To validate the frontmatter, point
+Claude Code at the real directory (it does not follow symlinks when validating):
+`claude plugin validate skills --strict`.
+
+**As a Claude Code plugin** (Claude Code only; installs a copy pinned to a commit, so
+re-run the install to pick up changes):
 
 ```text
 /plugin marketplace add /path/to/portable-qa-skills
